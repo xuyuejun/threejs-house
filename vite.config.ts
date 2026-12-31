@@ -3,6 +3,9 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [vue()],
+  server: {
+    allowedHosts: ['xuyuejun-macbook.local'],
+  },
   build: {
     rolldownOptions: {
       output: {

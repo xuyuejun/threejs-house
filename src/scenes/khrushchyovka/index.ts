@@ -21,7 +21,7 @@ function build() {
   return model
 }
 
-export function createCourtyard(canvas: HTMLCanvasElement, onDrag: () => void) {
+export function createCourtyard(canvas: HTMLCanvasElement, greeting: HTMLElement, onDrag: () => void) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
@@ -97,14 +97,21 @@ export function createCourtyard(canvas: HTMLCanvasElement, onDrag: () => void) {
     renderer.setSize(w, h, false)
     air.uniforms.pixelRatio.value = pixelRatio * (w < 620 ? .77 : 1)
 
-    // Keep the model centered in the space above the controls, including on portrait screens.
-    const bottom = h < 580 ? 64 : Math.min(152, 103 + h * .045)
-    const top = w < 620 && h >= 580 ? 100 : h * .068
-    const unit = Math.max(.1, Math.min((h - bottom - top) / 30.6, (w * .968) / 43.7))
+    // Projected half-widths of the base and roof in the initial three-quarter view.
+    const base = 21.85, roof = 16.7
+    const caption = greeting.getBoundingClientRect()
+    const stacked = w < 540 || (w <= 940 && h > 580) || h > w
+    const bottom = h <= 580 ? 71 : Math.min(164, 113 + h * .045)
+    const top = stacked ? caption.bottom + 16 : (w < 790 ? 59 : h * .068)
+    const left = caption.right + 12
+    const sideFit = stacked ? Infinity : (w * .96 - left) / (base + roof)
+    const unit = Math.max(.1, Math.min((h - bottom - top) / 30.6, w * .48 / base, sideFit))
+    // Move the framing only when the corner of the roof would overlap the greeting.
+    const shift = stacked ? 0 : Math.max(0, left + roof * unit - w / 2)
     const halfHeight = .5 * h / unit
     const offset = .5 * (top - bottom) / unit
-    camera.left = -.5 * w / unit
-    camera.right = -camera.left
+    camera.left = (-.5 * w - shift) / unit
+    camera.right = (.5 * w - shift) / unit
     camera.top = halfHeight + offset
     camera.bottom = -halfHeight + offset
     camera.updateProjectionMatrix()
@@ -137,6 +144,7 @@ export function createCourtyard(canvas: HTMLCanvasElement, onDrag: () => void) {
   })
   const layout = new ResizeObserver(() => { resize(); dirty = true })
   layout.observe(canvas)
+  layout.observe(greeting)
 
   return {
     setNight(value: boolean) { target = value ? 1 : 0 },

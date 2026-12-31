@@ -5,12 +5,13 @@
   color: #f6f9ff;
 }
 
-body, h1 { margin: 0; }
+body, h1, p { margin: 0; }
 
 main {
   --glass: rgba(24, 40, 72, .55);
   --edge: rgba(224, 239, 255, .2);
   --muted: #bdd2f2;
+  --warm: #ffdaa0;
   --atmosphere: radial-gradient(ellipse at 50% 48%, #385380 0, #1c3256 52%, #0c172e 100%);
   position: fixed;
   inset: 0;
@@ -38,6 +39,7 @@ main.daylight {
   --glass: rgba(245, 251, 255, .56);
   --edge: rgba(255, 255, 255, .64);
   --muted: #354f6e;
+  --warm: #75441a;
 }
 main.daylight::before { opacity: 1; }
 
@@ -49,23 +51,49 @@ header, .tools { top: clamp(24px, 5vh, 56px); }
 header {
   left: clamp(24px, 3.7vw, 72px);
   pointer-events: none;
+  text-shadow: 0 1px 9px #0b142b59;
 }
+.daylight header { text-shadow: 0 1px 9px #ffffff7a; }
 
 .scene-label {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font: 600 12px/1.4 'Helvetica Neue', Arial, sans-serif;
-  letter-spacing: .19em;
+  gap: 9px;
+  color: var(--warm);
+  font: italic 20px/1.2 Georgia, 'Times New Roman', serif;
 }
+.scene-label::after { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .6; }
+.scene-label svg { stroke-width: 1.5; }
 
 h1 {
   font-weight: 600;
   font-size: clamp(29px, 2.65vw, 48px);
   letter-spacing: .08em;
-  margin-top: 12px;
+  margin-top: 9px;
   line-height: 1.25;
+}
+
+.greeting {
+  margin-top: 20px;
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.78;
+  letter-spacing: .04em;
+}
+
+.greeting [lang='ru'] {
+  max-width: 15em;
+  margin-top: 10px;
+  color: var(--muted);
+  font: 1.06em/1.45 Georgia, 'Times New Roman', serif;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+.friendship {
+  display: block;
+  margin-top: .5em;
+  font: 1.4em/1.2 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  white-space: nowrap;
 }
 
 button {
@@ -94,6 +122,26 @@ button svg { width: 19px; height: 19px; stroke-width: 1.8px; }
 }
 .tools button { width: 44px; height: 44px; }
 .tools button svg { width: 20px; height: 20px; }
+.tools .music {
+  width: auto;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+  letter-spacing: .05em;
+}
+.tools .music .note { width: 17px; color: var(--warm); }
+.tools .music .playback { width: 13px; fill: currentColor; }
+.music-error {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  padding: 8px 12px;
+  background: var(--glass);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
 
 footer {
   bottom: max(env(safe-area-inset-bottom), 3.6vh);
@@ -109,15 +157,23 @@ footer {
   box-shadow: 0 6px 24px #040d201a, inset 0 1px 0 #ffffff0a;
 }
 .switches > div { gap: 3px; }
-.separator { height: 21px; width: 1px; background: currentColor; opacity: .23; margin: 0 10px; }
+.separator { height: 26px; width: 1px; background: currentColor; opacity: .23; margin: 0 10px; }
 .switches button {
   gap: 9px;
-  width: 94px;
-  height: 42px;
+  width: 110px;
+  height: 52px;
   white-space: nowrap;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: .03em;
+  line-height: 1.2;
+}
+.switches small {
+  display: block;
+  margin-top: 3px;
+  font: 500 12px/1.1 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: normal;
+  opacity: .9;
 }
 @media (hover: hover) {
   button:hover { background-color: #d6eaff24; }
@@ -142,19 +198,48 @@ button[aria-pressed='true'] {
 .hints i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin: 0 4px; }
 p[role=alert] { position: absolute; inset: 48% 8% auto; text-align: center; }
 
+@media (max-width: 1000px), (max-height: 700px) {
+  .greeting { margin-top: 13px; font-size: 14px; line-height: 1.55; }
+  .greeting [lang='ru'] { margin-top: 7px; line-height: 1.32; }
+  .scene-label { font-size: 17px; }
+}
+@media (max-width: 1150px), (max-height: 580px) {
+  .tools .music { padding: 0 11px; gap: 4px; }
+  .tools .music span { display: none; }
+}
+@media (min-width: 540px) and (max-width: 940px) and (min-height: 581px) {
+  .greeting { display: flex; gap: 24px; }
+  .greeting [lang='ru'] { margin-top: 0; }
+}
 @media (max-width: 620px) {
   header, .tools { top: max(28px, env(safe-area-inset-top)); }
   header { left: 21px; }
   h1 { margin-top: 9px; font-size: 26px; }
-  .scene-label { font-size: 10px; gap: 6px; }
+  .scene-label { font-size: 16px; gap: 6px; }
   .tools { gap: 6px; right: 18px; }
   .tools button { height: 37px; width: 37px; }
   .tools button svg { width: 17px; height: 17px; }
   .switches { padding: 5px; }
-  .switches button { width: min(20vw, 88px); gap: 5px; height: 39px; font-size: 14px; }
-  .switches button svg { width: 17px; height: 17px; }
+  .switches button { width: min(21vw, 96px); gap: 4px; height: 48px; font-size: 14px; }
+  .switches small { font-size: 11px; }
+  .switches button svg { width: 16px; height: 16px; flex-shrink: 0; }
   .separator { margin: 0 5px; }
   footer { bottom: max(5vh, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 450px) {
+  .tools { right: 12px; gap: 4px; }
+  .tools .music { padding: 0 7px; }
+  header { left: 16px; }
+  .scene-label::after { display: none; }
+  .switches button { width: 20vw; padding: 0; }
+  .switches > div:last-child button:first-child { width: calc(20vw + 18px); }
+  .switches small { font-size: 10.5px; }
+}
+@media (max-width: 360px) {
+  h1 { font-size: 23px; }
+  .tools button { width: 33px; height: 33px; }
+  .switches button svg { display: none; }
+  .scene-label svg { display: none; }
 }
 @media (pointer: coarse) {
   .hints svg { display: none; }
@@ -164,9 +249,14 @@ p[role=alert] { position: absolute; inset: 48% 8% auto; text-align: center; }
 @media (max-height: 580px) {
   .tools, header { top: 15px; }
   h1 { font-size: 22px; margin-top: 6px; }
+  .scene-label { font-size: 15px; }
+  .greeting { margin-top: 10px; font-size: 12px; }
+  .greeting [lang='ru'] { max-width: 13em; }
+  .tools button { width: 33px; height: 33px; }
   .hints { display: none; }
   footer { bottom: 12px; }
-  .switches button { height: 32px; width: 76px; font-size: 13px; }
+  .switches button { height: 40px; width: min(21vw, 92px); font-size: 13px; gap: 5px; }
+  .switches small { margin-top: 1px; font-size: 10px; }
   .switches { padding: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
