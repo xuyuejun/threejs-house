@@ -29,9 +29,23 @@ npm run dev
 
 运行 `npm run build` 进行类型检查并构建到 `dist/`，再运行 `npm run preview` 预览生产版本。
 
+## 发布到 GitHub Pages
+
+在项目根目录运行以下命令，更新[线上贺卡](https://xuyuejun.github.io/threejs-house/)。
+
+```sh
+npm run deploy
+```
+
+npm 会先运行 `predeploy`，检查类型并以 `/threejs-house/` 为资源路径在本地构建。构建成功后，`gh-pages` 将 `dist/` 的内容推送到 `origin` 的 `gh-pages` 分支。
+
+发布使用当前工作区的内容，包括尚未提交的改动。源码单独提交并推送到 `main`，推送 `main` 不会自动发布。无需将 `dist/` 提交到 `main`。
+
+首次发布后，在仓库的 [Settings → Pages](https://github.com/xuyuejun/threejs-house/settings/pages) 中选择 `Deploy from a branch`，将分支设为 `gh-pages`，目录设为 `/ (root)` 并保存。
+
 ## 调整场景
 
-`src/App.vue` 负责祝福文案、控件和背景音乐，`src/style.css` 负责页面布局和背景。音乐使用本地文件 `public/黑耀 - 失真回忆.mp3`。场景代码集中在 `src/scenes/khrushchyovka/`。
+`src/App.vue` 负责祝福文案、控件和背景音乐，`src/style.css` 负责页面布局和背景。音乐使用本地文件 `public/失真回忆.mp3`。场景代码集中在 `src/scenes/khrushchyovka/`。
 
 | 文件 | 内容 |
 | --- | --- |
